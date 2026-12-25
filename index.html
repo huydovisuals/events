@@ -313,6 +313,11 @@ footer ul{margin:0;padding-left:18px;display:grid;gap:4px}
   .apps.comp .ap>:nth-child(4){grid-column:3;grid-row:1/span 2}
 }
 @media (max-width:600px){.tgroup:first-child .tile:last-child{grid-column:span 2}}
+.board .topbar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px}
+.app-sw{display:inline-flex;gap:3px;padding:3px;border-radius:999px;background:var(--board-2);border:1px solid var(--board-line)}
+.app-sw a{font:600 12px/1 var(--f-mono);letter-spacing:.06em;text-transform:uppercase;text-decoration:none;padding:7px 14px;border-radius:999px;color:var(--board-muted);transition:background .15s,color .15s}
+.app-sw a:hover{color:var(--board-ink)}
+.app-sw a.on{background:var(--board-amber);color:#0B120E}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 
@@ -320,9 +325,15 @@ footer ul{margin:0;padding-left:18px;display:grid;gap:4px}
 
 <header class="board">
   <div class="wrap">
+    <div class="topbar">
+      <p class="kicker" style="margin:0">Nguyen Tuan Huy Do · Live dabei 2013–2026</p>
+      <div class="app-sw" role="navigation" aria-label="Dashboard wechseln">
+        <a href="https://huydovisuals.github.io/reisen/">Reisen</a>
+        <a class="on" href="https://huydovisuals.github.io/events/" aria-current="page">Events</a>
+      </div>
+    </div>
     <div class="hero-top">
       <div>
-        <p class="kicker">Nguyen Tuan Huy Do · Live dabei 2013–2026</p>
         <h1 class="events"><span class="grn"><span id="h-games">53</span> Spiele.</span><br><span class="amb"><span id="h-conc">20</span> Konzerte.</span><br><span id="h-moto">12</span> Rennen.</h1>
         <p class="sub" id="h-sub">Alle Events, bei denen du live dabei warst. Stand: 5. November 2026.</p>
       </div>
