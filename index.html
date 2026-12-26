@@ -109,7 +109,9 @@ h3{font:800 23px/1.05 var(--f-display);text-transform:uppercase;letter-spacing:.
 
 /* ---------- Controls ---------- */
 .controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-input[type=search],select{font:inherit;font-size:14px;padding:8px 12px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink);min-width:0;max-width:100%}
+input[type=search],select{font:inherit;font-size:14px;height:36px;box-sizing:border-box;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink);min-width:0;max-width:100%}
+select{padding-right:32px;appearance:none;-webkit-appearance:none;cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='none' stroke='%238B948E' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' d='M2.5 4.5 6 8l3.5-3.5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 11px center}
+select:hover,input[type=search]:focus{border-color:var(--pitch);outline:none}
 input[type=search]{flex:1 1 220px}
 label.chk{display:inline-flex;gap:7px;align-items:center;font-size:14px;color:var(--muted);cursor:pointer}
 input[type=checkbox]{accent-color:var(--pitch);width:16px;height:16px}
@@ -172,15 +174,16 @@ tr.detail td{background:var(--panel2);padding:12px 14px}
 
 /* ---------- Bars ---------- */
 .bars{display:grid;gap:7px}
-.bar{display:grid;grid-template-columns:minmax(0,10.5rem) minmax(0,1fr) 3.2rem;gap:10px;align-items:center;font-size:14px}
+.bar{display:grid;grid-template-columns:minmax(0,10.5rem) minmax(0,1fr) 4.2rem;gap:10px;align-items:center;font-size:14px}
+#teambars .bar{grid-template-columns:minmax(0,10.5rem) minmax(0,1fr) 4.8rem}
 .bar .lab{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .bar .lab small{color:var(--muted)}
 .bar .track{height:12px;background:var(--panel2);border-radius:2px;overflow:hidden;display:flex}
 .bar .track i{display:block;height:100%}
 .bar .fill{background:var(--pitch)}
 .bar .fill.amb{background:var(--accent)}
-.bar .v{font:600 13px var(--f-mono);font-variant-numeric:tabular-nums;text-align:right}
-.bars.wide .bar{grid-template-columns:minmax(0,15rem) minmax(0,1fr) 2.4rem}
+.bar .v{font:600 13px var(--f-mono);font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.bars.wide .bar{grid-template-columns:minmax(0,15rem) minmax(0,1fr) 3.4rem}
 .grid2.two{grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
 td.nw{white-space:nowrap}
 td.name small{display:block;font-weight:400;color:var(--muted);font-size:12.5px;margin-top:1px}
@@ -314,10 +317,34 @@ footer ul{margin:0;padding-left:18px;display:grid;gap:4px}
 }
 @media (max-width:600px){.tgroup:first-child .tile:last-child{grid-column:span 2}}
 .board .topbar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px}
+.top-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.share-btn{font:600 12px/1 var(--f-mono);letter-spacing:.05em;text-transform:uppercase;padding:8px 13px;border-radius:999px;border:1px solid var(--board-line);background:var(--board-2);color:var(--board-ink);cursor:pointer;white-space:nowrap;transition:border-color .15s,color .15s}
+.share-btn:hover{border-color:var(--board-amber);color:var(--board-amber)}
 .app-sw{display:inline-flex;gap:3px;padding:3px;border-radius:999px;background:var(--board-2);border:1px solid var(--board-line)}
 .app-sw a{font:600 12px/1 var(--f-mono);letter-spacing:.06em;text-transform:uppercase;text-decoration:none;padding:7px 14px;border-radius:999px;color:var(--board-muted);transition:background .15s,color .15s}
 .app-sw a:hover{color:var(--board-ink)}
 .app-sw a.on{background:var(--board-amber);color:#0B120E}
+.ybar{display:flex;gap:6px;overflow-x:auto;padding-top:14px;border-top:1px solid var(--board-line);scrollbar-width:none;align-items:center}
+.ybar::-webkit-scrollbar{display:none}
+.ybar-lbl{flex:none;font:600 11px/1 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--board-muted);margin-right:4px}
+.ypill{flex:none;font:600 12.5px/1 var(--f-mono);padding:8px 13px;border-radius:999px;border:1px solid var(--board-line);background:var(--board-2);color:var(--board-muted);cursor:pointer;transition:border-color .15s,background .15s,color .15s}
+.ypill:hover{border-color:var(--board-amber);color:var(--board-ink)}
+.ypill[aria-pressed="true"]{background:var(--board-amber);border-color:var(--board-amber);color:#0B120E}
+.nav .wrap{align-items:center}
+.nav-yr{flex:none;margin-left:auto;font:600 12px/1 var(--f-mono);padding:7px 11px;border-radius:999px;border:1px solid var(--accent);background:var(--accent-soft);color:var(--accent);cursor:pointer;display:none;white-space:nowrap}
+.nav-yr.on{display:inline-flex;align-items:center;gap:6px}
+@media (max-width:680px){
+  .tbl-wrap.mcards{overflow-x:hidden}
+  .mcards table,.mcards tbody{display:block;width:100%}
+  .mcards thead{display:none}
+  .mcards tbody tr{display:flex;flex-wrap:wrap;gap:4px 12px;padding:12px 14px;border-bottom:1px solid var(--line);align-items:baseline}
+  .mcards tbody tr:last-child{border-bottom:0}
+  .mcards tbody td{display:inline-flex;flex-wrap:wrap;align-items:baseline;gap:4px;padding:0;border:0;min-width:0!important;white-space:normal;text-align:left}
+  .mcards tbody td.name{flex:1 0 100%;font-size:15px;order:-1;margin-bottom:2px}
+  .mcards tbody td:first-child{font-size:12px;color:var(--muted);order:-2}
+  .mcards tbody td[data-label]::before{content:attr(data-label) ': ';font:500 10.5px var(--f-mono);color:var(--muted);text-transform:uppercase}
+  .mcards tbody td.name::before,.mcards tbody td:first-child::before{content:none}
+}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 
@@ -326,10 +353,13 @@ footer ul{margin:0;padding-left:18px;display:grid;gap:4px}
 <header class="board">
   <div class="wrap">
     <div class="topbar">
-      <p class="kicker" style="margin:0">Nguyen Tuan Huy Do · Live dabei 2013–2026</p>
-      <div class="app-sw" role="navigation" aria-label="Dashboard wechseln">
-        <a href="https://huydovisuals.github.io/reisen/">Reisen</a>
-        <a class="on" href="https://huydovisuals.github.io/events/" aria-current="page">Events</a>
+      <p class="kicker" id="hero-kicker" style="margin:0">Nguyen Tuan Huy Do · Live dabei 2013–2026</p>
+      <div class="top-actions">
+        <button type="button" class="share-btn" id="btn-export-png" title="9:16 Story-Karte als PNG herunterladen">↓ Card: All-Time</button>
+        <div class="app-sw" role="navigation" aria-label="Dashboard wechseln">
+          <a href="https://huydovisuals.github.io/reisen/">Reisen</a>
+          <a class="on" href="https://huydovisuals.github.io/events/" aria-current="page">Events</a>
+        </div>
       </div>
     </div>
     <div class="hero-top">
@@ -340,12 +370,14 @@ footer ul{margin:0;padding-left:18px;display:grid;gap:4px}
       <div class="tickets"><div class="ticket" id="ticket" aria-label="Letztes Spiel"></div><div class="ticket next" id="ticket2" aria-label="Nächstes Event" hidden></div></div>
     </div>
     <div class="tgroups" id="tiles"></div>
+    <div class="ybar" id="year-bar" role="group" aria-label="Jahresfilter (Passport)"></div>
   </div>
 </header>
 
 <nav class="nav" aria-label="Abschnitte">
   <div class="wrap">
     <a href="#spieler">Spieler</a><a href="#tore">Tore</a><a href="#scorer">Scorer</a><a href="#karten">Karten</a><a href="#mehr">Serien</a><a href="#meilensteine">Meilensteine</a><a href="#teams">Teams &amp; Trainer</a><a href="#orte">Orte</a><a href="#zeit">Zeit</a><a href="#begleiter">Begleiter</a><a href="#konzerte">Konzerte</a><a href="#motorsport">Motorsport</a><a href="#kosten">Kosten</a><a href="#kurioses">Kurioses</a><a href="#spiele">Alle Spiele</a>
+    <button type="button" class="nav-yr" id="nav-yr-reset" title="Jahresfilter zurücksetzen"></button>
   </div>
 </nav>
 
@@ -586,7 +618,7 @@ footer ul{margin:0;padding-left:18px;display:grid;gap:4px}
     <div class="block"><div class="head"><h3>Wochentage</h3></div><div class="chart" id="kowd"></div></div>
     <div class="block"><div class="head"><h3>Monate</h3></div><div class="chart" id="komonths"></div></div>
   </div>
-  <div class="block"><div class="head"><h3>Alle Konzerte</h3><p class="note">Zuschauer: Wenn keine Zahl veröffentlicht ist, steht die Kapazität der Halle bei Konzerten. Mit der Maus über die Zahl fahren zeigt die Quelle.</p></div><div class="tbl-wrap"><table id="kotbl"></table></div></div>
+  <div class="block"><div class="head"><h3>Alle Konzerte</h3><p class="note">Zuschauer: Wenn keine Zahl veröffentlicht ist, steht die Kapazität der Halle bei Konzerten. Mit der Maus über die Zahl fahren zeigt die Quelle.</p></div><div class="tbl-wrap mcards"><table id="kotbl"></table></div></div>
 </section>
 
 <section class="sec" id="motorsport">
@@ -596,7 +628,7 @@ footer ul{margin:0;padding-left:18px;display:grid;gap:4px}
     <p class="lede" id="mo-lede"></p>
   </div>
   <div class="kpis" id="mokpis"></div>
-  <div class="block"><div class="head"><h3>Alle Rennen</h3><p class="note">Alle Rennen am Tag deines Besuchs. Das Hauptrennen steht fett, darunter die Rahmenrennen mit Sieger.</p></div><div class="tbl-wrap"><table id="motbl"></table></div></div>
+  <div class="block"><div class="head"><h3>Alle Rennen</h3><p class="note">Alle Rennen am Tag deines Besuchs. Das Hauptrennen steht fett, darunter die Rahmenrennen mit Sieger.</p></div><div class="tbl-wrap mcards"><table id="motbl"></table></div></div>
   <div class="block" style="margin-top:34px"><div class="head"><h3>Fahrer, die du mehrfach gesehen hast</h3><p class="note" id="md-note"></p></div><div class="tbl-wrap" style="max-height:480px"><table id="mdtbl"></table></div></div>
   <div class="grid2 two" style="margin-top:34px">
     <div class="block"><div class="head"><h3>Wer die Hauptrennen gewann</h3><p class="note">Marke des Siegerautos bzw. -motorrads.</p></div><div class="bars wide" id="mdmake"></div></div>
@@ -749,14 +781,12 @@ const venueCount = new Set(G.map(g => g.vk + '|' + g.ci)).size;
 const countryCount = new Set(G.map(g => g.co)).size;
 const teamCount = ST.teams.length;
 
-/* ---------- Hero ---------- */
-$('#h-games').textContent = G.length; $('#allgames-h').textContent = `Alle ${G.length} Spiele`;
+/* ---------- Hero (Year-Aware Passport) ---------- */
+let activeYear = null;
+const inYr = d => !activeYear || String(d || '').startsWith(activeYear);
 $('#krass').append(...(D.krass || []).map((x, i) => { const g = GB[x.id];
   return h('div', {class:'li'}, h('span', {class:'k', text:i + 1}), h('span', {class:'m'}, h('b', {text:matchTxt(g)}),
     h('small', {text:`${x.why} · ${df(g.d)}`}), h('small', {text:`Bedeutung ${x.B} · Duell ${x.du} · Stars ${x.S} · Spannung ${x.sp} · Kulisse ${x.K}`})), h('span', {class:'x', text:'Index ' + nf.format(Math.round(x.score))})); }));
-$('#h-conc').textContent = D.concerts.filter(c => !c.planned).length;
-$('#h-moto').textContent = D.moto.length;
-$('#h-sub').textContent = `${G.length + D.concerts.filter(c => !c.planned).length + D.moto.length} Events an ${new Set([...G.map(g => g.ci), ...D.concerts.filter(c => !c.planned).map(c => c.city), ...D.moto.map(m => m.city)]).size} Orten, bei denen du live dabei warst. Stand: ${(D.meta && D.meta.stand) || '17. Dezember 2026'}.`;
 $('#ticket').append(
   h('span', {class:'t-l', text:`Zuletzt · ${df(latest.d)} · ${latest.c}`}),
   h('span', {class:'t-s'}, sn(latest.h), ' ', h('b', {text:score(latest)}), ' ', sn(latest.a)),
@@ -768,19 +798,35 @@ $('#ticket').append(
     $('#ticket2').hidden = false;
     $('#ticket2').append(h('span', {class:'t-l', text:`Als Nächstes · ${df(up.date)} · Konzert`}), h('span', {class:'t-s', text:up.artist}),
       h('span', {class:'t-m', text:`${up.venue}, ${up.city} · in ${nf.format(days)} Tagen`})); } }
-{
-  const CO0 = D.concerts.filter(c => !c.planned), MO0 = D.moto;
-  const places = new Set([...G.map(g => g.ci), ...CO0.map(c => c.city), ...MO0.map(m => m.city)]).size;
-  const lands = new Set([...G.map(g => g.co), ...CO0.map(c => c.country), ...MO0.map(m => m.country)]).size;
+function renderHero(){
+  const GY = G.filter(g => inYr(g.d));
+  const CO0 = D.concerts.filter(c => !c.planned && inYr(c.date));
+  const MO0 = D.moto.filter(m => inYr(m.date));
+  const gGoals = GY.reduce((a, g) => a + g.hg + g.ag, 0);
+  const gAvg = GY.length ? gGoals / GY.length : 0;
+  const gPlayed = activeYear ? PL.filter(p => p.x.some(r => r[1] !== 'B' && inYr(GB[r[0]].d))).length : played.length;
+  const gTeams = new Set(GY.flatMap(g => [g.h, g.a])).size;
+  const gVenues = new Set(GY.map(g => g.vk + '|' + g.ci)).size;
+  const places = new Set([...GY.map(g => g.ci), ...CO0.map(c => c.city), ...MO0.map(m => m.city)]).size;
+  const lands = new Set([...GY.map(g => g.co), ...CO0.map(c => c.country), ...MO0.map(m => m.country)]).size;
+  $('#h-games').textContent = GY.length;
+  $('#h-conc').textContent = CO0.length;
+  $('#h-moto').textContent = MO0.length;
+  $('#hero-kicker').textContent = activeYear ? `Nguyen Tuan Huy Do · Event-Jahresrückblick ${activeYear}` : 'Nguyen Tuan Huy Do · Live dabei 2013–2026';
+  $('#h-sub').textContent = activeYear
+    ? `${GY.length + CO0.length + MO0.length} Events an ${places} Orten im Jahr ${activeYear}.`
+    : `${GY.length + CO0.length + MO0.length} Events an ${places} Orten, bei denen du live dabei warst. Stand: ${(D.meta && D.meta.stand) || '17. Dezember 2026'}.`;
   const TG = [
-    ['Fußball', [[totalGoals, 'Tore'], [nf2.format(ST.avg), 'Tore pro Spiel'], [nf.format(played.length), 'Spieler eingesetzt'], [teamCount, 'Teams'], [venueCount, 'Stadien']]],
+    ['Fußball', [[gGoals, 'Tore'], [GY.length ? nf2.format(gAvg) : '–', 'Tore pro Spiel'], [nf.format(gPlayed), 'Spieler eingesetzt'], [gTeams, 'Teams'], [gVenues, 'Stadien']]],
     ['Konzerte', [[CO0.length, 'Konzerte'], [new Set(CO0.map(c => c.artist)).size, 'Künstler'], [new Set(CO0.map(c => c.venue + '|' + c.city)).size, 'Hallen und Bühnen']]],
     ['Rennen', [[MO0.length, 'Rennen'], [new Set(MO0.map(m => m.series)).size, 'Serien'], [new Set(MO0.map(m => m.track)).size, 'Strecken']]],
-    ['Zusammen', [[G.length + CO0.length + MO0.length, 'Events'], [places, 'Orte'], [lands, 'Länder']]]
+    ['Zusammen', [[GY.length + CO0.length + MO0.length, 'Events'], [places, 'Orte'], [lands, 'Länder']]]
   ];
-  $('#tiles').append(...TG.map(([lab, items]) => h('div', {class:'tgroup'}, h('p', {class:'tglab', text:lab}),
+  const tbEl = $('#tiles'); tbEl.textContent = '';
+  tbEl.append(...TG.map(([lab, items]) => h('div', {class:'tgroup'}, h('p', {class:'tglab', text:lab}),
     h('div', {class:'tiles'}, items.map(([v, l]) => h('div', {class:'tile'}, h('b', {text:v}), h('span', {text:l})))))));
 }
+renderHero();
 
 /* ---------- Player table ---------- */
 $('#sp-eyebrow').textContent = `${nf.format(played.length)} Spieler eingesetzt · ${nf.format(PL.length)} Namen in den Kadern`;
@@ -792,7 +838,7 @@ const COLS = [
 const pst = {q:'', min5:true, sort:'a', dir:-1, open:null};
 const recBar = r => { const t = r[0] + r[1] + r[2] || 1; return h('span', {class:'rec'}, h('i', {class:'w', style:`width:${r[0]/t*100}%`}), h('i', {class:'d', style:`width:${r[1]/t*100}%`}), h('i', {class:'l', style:`width:${r[2]/t*100}%`})); };
 function appList(p){
-  const rows = p.x.slice().sort((a, b) => GB[a[0]].d < GB[b[0]].d ? -1 : 1);
+  const rows = p.x.filter(r => inYr(GB[r[0]].d)).slice().sort((a, b) => GB[a[0]].d < GB[b[0]].d ? -1 : 1);
   const vc = {}; rows.filter(r => r[1] !== 'B').forEach(r => { const v = GB[r[0]].vk; vc[v] = (vc[v] || 0) + 1; });
   const vs = Object.entries(vc).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
   const head = vs.length ? h('p', {class:'apsum'}, h('b', {text:`In ${vs.length} ${vs.length > 1 ? 'Stadien' : 'Stadion'} gespielt: `}), vs.map(([v, n]) => n > 1 ? `${v} (${n}×)` : v).join(', ')) : null;
@@ -806,9 +852,35 @@ function appList(p){
       h('span', null, gl ? h('span', {class:'chip goal', text: gl === 1 ? '1 Tor' : gl + ' Tore'}) : null, av ? h('span', {class:'chip ast', text: av === 1 ? '1 Vorlage' : av + ' Vorlagen'}) : null));
   }));
 }
+function getPlayersPool(){
+  if (!activeYear) return PL;
+  const out = [];
+  for (const p of PL){
+    const xs = p.x.filter(r => inYr(GB[r[0]].d));
+    if (!xs.length) continue;
+    let a = 0, s0 = 0, e = 0, b = 0, g = 0, v = 0, m = 0;
+    const r = [0, 0, 0], ts = [], vs = new Set(), ds = [];
+    for (const row of xs){
+      const gm = GB[row[0]], role = row[1], gl = row[2] || 0, side = row[3], mins = row[4] || 0, av = row[5] || 0;
+      ds.push(gm.d);
+      const tm = teamOf(gm, side); if (!ts.includes(tm)) ts.push(tm);
+      if (role === 'B') b++;
+      else {
+        a++; if (role === 'S') s0++; else e++;
+        g += gl; v += av; m += mins; vs.add(gm.vk);
+        const rs = resOf(gm, side); r[rs === 'S' ? 0 : rs === 'U' ? 1 : 2]++;
+      }
+    }
+    ds.sort();
+    out.push({n:p.n, t:ts, x:xs, a, s:s0, e, b, g, v, m, r, st:vs.size, f:ds[0], l:ds[ds.length - 1]});
+  }
+  return out;
+}
 function renderPlayers(){
   const q = norm(pst.q.trim());
-  let rows = PL.filter(p => q ? norm(p.n).includes(q) : (pst.min5 ? p.a >= 5 : p.a > 0));
+  const pool = getPlayersPool();
+  const useMin5 = pst.min5 && (!activeYear || pool.some(p => p.a >= 5));
+  let rows = pool.filter(p => q ? norm(p.n).includes(q) : (useMin5 ? p.a >= 5 : p.a > 0));
   const k = pst.sort, dir = pst.dir;
   const val = p => k === 'r' ? (p.r[0] * 3 + p.r[1]) : p[k];
   rows.sort((a, b) => { const va = val(a), vb = val(b); if (va < vb) return -dir; if (va > vb) return dir; return b.a - a.a || a.n.localeCompare(b.n); });
@@ -1349,6 +1421,18 @@ function compList(p){
       h('span', null, e.pl ? h('span', {class:'chip open', text:'geplant'}) : null));
   }));
 }
+function getCompPool(){
+  if (!activeYear) return plist;
+  return plist.map(p => {
+    const gg = p.g.filter(g => inYr(g.d)), kk = p.k.filter(c => inYr(c.date)), rr = p.r.filter(m => inYr(m.date));
+    const tot = gg.length + kk.length + rr.length;
+    if (!tot) return null;
+    const dates = [...gg.map(g => g.d), ...kk.map(c => c.date), ...rr.map(m => m.date)].sort();
+    const goals = gg.reduce((a, g) => a + g.hg + g.ag, 0);
+    return {n:p.n, g:gg, k:kk, r:rr, tot, gN:gg.length, kN:kk.length, rN:rr.length, goals, avg:gg.length ? goals / gg.length : -1,
+      f:dates[0], l:dates[dates.length - 1], cities:new Set([...gg.map(g => g.ci), ...kk.map(c => c.city), ...rr.map(m => m.city)]).size};
+  }).filter(Boolean);
+}
 function renderComp(){
   const comp = $('#comptbl'); comp.textContent = '';
   comp.append(h('thead', null, h('tr', null, BCOLS.map(([key, lab]) => {
@@ -1357,8 +1441,9 @@ function renderComp(){
     return th;
   }))));
   const k = bst.sort, dir = bst.dir;
-  const rows = plist.slice().sort((a, b) => { const x = a[k], y = b[k]; const c = typeof x === 'string' ? x.localeCompare(y) : x - y; return c * dir || b.tot - a.tot || a.n.localeCompare(b.n); });
+  const rows = getCompPool().slice().sort((a, b) => { const x = a[k], y = b[k]; const c = typeof x === 'string' ? x.localeCompare(y) : x - y; return c * dir || b.tot - a.tot || a.n.localeCompare(b.n); });
   const tb = h('tbody');
+  if (!rows.length) tb.append(h('tr', null, h('td', {colspan:BCOLS.length, style:'color:var(--muted)', text:`Keine Begleiter im Jahr ${activeYear}.`})));
   rows.forEach(p => {
     const open = bst.open === p.n;
     const tr = h('tr', {class:'row' + (open ? ' open' : ''), tabindex:'0', 'aria-expanded': open ? 'true' : 'false'},
@@ -1399,15 +1484,25 @@ const _cs = CONCD.slice().sort((a, b) => a.date < b.date ? -1 : 1), _co = _cs[0]
 $('#ko-lede').textContent = `Von ${_co.artist} ${_co.date.slice(0, 4)} bis ${_cn.artist} in ${_cn.city} ${_cn.date.slice(0, 4)}. ${repeatArtists.join(', ')} hast du zweimal gesehen. Zusammen mit den Spielen und ${D.moto.length} Rennen sind es ${G.length + CONCD.length + D.moto.length} Events an ${new Set([...G.map(g => g.ci), ...CONCD.map(c => c.city), ...D.moto.map(m => m.city)]).size} Orten.`;
 [[CONCD.length, 'Konzerte'], [artists.size, 'Künstler'], [cVenues.size, 'Hallen und Bühnen'], [cCities.size, 'Städte'], [cCountries.size, 'Länder'], [withSup.length, 'Konzerte mit Vorband']]
   .forEach(([v, l]) => $('#kokpis').append(h('div', {class:'kpi amb'}, h('b', {text:v}), h('span', {text:l}))));
-const kt = $('#kotbl');
-kt.append(h('thead', null, h('tr', null, h('th', {text:'Datum'}), h('th', {text:'Künstler'}), h('th', {text:'Vorband'}), h('th', {text:'Halle'}), h('th', {text:'Stadt'}), h('th', {text:'Mit'}), h('th', {class:'r', text:'Zuschauer'}), h('th', {class:'r', text:'Eintritt'}))));
-kt.append(h('tbody', null, CONC.slice().sort((a, b) => a.date < b.date ? 1 : -1).map(c => {
-  const supCell = c.support || h('span', {style:'color:var(--muted)', text:c.planned ? 'noch nicht angekündigt' : c.chk === 'keine' ? 'keine' : 'nicht bekannt'});
-  return h('tr', null, h('td', {class:'r', style:'text-align:left', text:dfs(c.date)}), h('td', {class:'name'}, c.artist, c.planned ? h('span', {class:'chip open', style:'margin-left:6px', text:`geplant · in ${Math.max(0, Math.ceil((new Date(c.date) - new Date()) / 864e5))} Tagen`}) : null, c.tour ? h('small', {text:c.tour}) : null), h('td', {class:'nw'}, supCell),
-    h('td', null, c.venue, c.date === '2026-05-11' ? h('small', {style:'display:block;color:var(--accent);font-size:12px', text:'verlegt aus der Mitsubishi Electric Halle Düsseldorf'}) : null),
-    h('td', {text:c.city}), h('td', {class:'teams', text:(c.with || []).join(', ') || (c.planned ? 'noch offen' : '–')}),
-    h('td', {class:'r nw', title:c.attsrc || ''}, c.att ? nf.format(c.att) : '–', c.att && c.attq !== 'Zuschauer' ? h('small', {style:'display:block;color:var(--muted);font-size:11px;font-family:var(--f-body)', text:'Kapazität'}) : null), h('td', {class:'r nw', text:c.pr != null ? (isFree(c) ? (c.how || 'gratis') : eur(c.pr)) : '–'}));
-})));
+function renderConcerts(){
+  const kt = $('#kotbl'); kt.textContent = '';
+  kt.append(h('thead', null, h('tr', null, h('th', {text:'Datum'}), h('th', {text:'Künstler'}), h('th', {text:'Vorband'}), h('th', {text:'Halle'}), h('th', {text:'Stadt'}), h('th', {text:'Mit'}), h('th', {class:'r', text:'Zuschauer'}), h('th', {class:'r', text:'Eintritt'}))));
+  const rows = CONC.filter(c => inYr(c.date)).slice().sort((a, b) => a.date < b.date ? 1 : -1);
+  if (!rows.length) { kt.append(h('tbody', null, h('tr', null, h('td', {colspan:8, style:'color:var(--muted)', text:`Keine Konzerte im Jahr ${activeYear}.`})))); return; }
+  kt.append(h('tbody', null, rows.map(c => {
+    const supCell = c.support || h('span', {style:'color:var(--muted)', text:c.planned ? 'noch nicht angekündigt' : c.chk === 'keine' ? 'keine' : 'nicht bekannt'});
+    return h('tr', null,
+      h('td', {class:'r', style:'text-align:left', text:dfs(c.date)}),
+      h('td', {class:'name'}, c.artist, c.planned ? h('span', {class:'chip open', style:'margin-left:6px', text:`geplant · in ${Math.max(0, Math.ceil((new Date(c.date) - new Date()) / 864e5))} Tagen`}) : null, c.tour ? h('small', {text:c.tour}) : null),
+      h('td', {class:'nw', 'data-label':'Vorband'}, supCell),
+      h('td', {'data-label':'Halle'}, c.venue, c.date === '2026-05-11' ? h('small', {style:'display:block;color:var(--accent);font-size:12px', text:'verlegt aus der Mitsubishi Electric Halle Düsseldorf'}) : null),
+      h('td', {'data-label':'Stadt', text:c.city}),
+      h('td', {class:'teams', 'data-label':'Mit', text:(c.with || []).join(', ') || (c.planned ? 'noch offen' : '–')}),
+      h('td', {class:'r nw', 'data-label':'Zuschauer', title:c.attsrc || ''}, c.att ? nf.format(c.att) : '–', c.att && c.attq !== 'Zuschauer' ? h('small', {style:'display:block;color:var(--muted);font-size:11px;font-family:var(--f-body)', text:'Kapazität'}) : null),
+      h('td', {class:'r nw', 'data-label':'Eintritt', text:c.pr != null ? (isFree(c) ? (c.how || 'gratis') : eur(c.pr)) : '–'}));
+  })));
+}
+renderConcerts();
 const evs = [...G.map(g => ({d:g.d, k:'S', t:matchTxt(g), ci:g.ci})), ...CONC.map(c => ({d:c.date, k:'K', t:c.artist, ci:c.city})), ...RACES.map(m => ({d:m.date, k:'M', t:m.name, ci:m.city}))].sort((a, b) => a.d < b.d ? -1 : 1);
 {
   const days = (a, b) => Math.round((new Date(b) - new Date(a)) / 864e5);
@@ -1435,13 +1530,16 @@ function stackYears(){
   ys.forEach((y, i) => {
     const x = L + i * bw + gap / 2, w = bw - gap, sc = (H - T - B) / max;
     const hS = yAll[y].S * sc, hK = yAll[y].K * sc, hM = yAll[y].M * sc;
+    const grp = s('g', {style:`cursor:pointer;opacity:${activeYear && activeYear !== y ? 0.3 : 1}`});
     const r1 = s('rect', {x, y:H - B - hS, width:w, height:hS, fill:'var(--pitch)', rx:2});
     const r2 = s('rect', {x, y:H - B - hS - hK, width:w, height:hK, fill:'var(--accent)', rx:2});
     const r3 = s('rect', {x, y:H - B - hS - hK - hM, width:w, height:hM, fill:'var(--race)', rx:2});
-    svgEl.append(r1, r2, r3);
-    svgEl.append(s('text', {x:x + w / 2, y:H - B - hS - hK - hM - 6, 'text-anchor':'middle', 'font-size':12, class:'val'}, yAll[y].S + yAll[y].K + yAll[y].M));
-    svgEl.append(s('text', {x:x + w / 2, y:H - B + 17, 'text-anchor':'middle', 'font-size':11.5}, y));
-    const tipTxt = `<b>${y}</b><br>${yAll[y].S} Spiele · ${yAll[y].K} Konzerte${yAll[y].M ? ' · ' + yAll[y].M + ' Rennen' : ''}`;
+    grp.append(r1, r2, r3);
+    grp.addEventListener('click', () => setActiveYear(activeYear === y ? null : y));
+    svgEl.append(grp);
+    svgEl.append(s('text', {x:x + w / 2, y:H - B - hS - hK - hM - 6, 'text-anchor':'middle', 'font-size':12, class:'val', style:`opacity:${activeYear && activeYear !== y ? 0.35 : 1}`}, yAll[y].S + yAll[y].K + yAll[y].M));
+    svgEl.append(s('text', {x:x + w / 2, y:H - B + 17, 'text-anchor':'middle', 'font-size':11.5, style:activeYear === y ? 'fill:var(--accent);font-weight:700' : null}, y));
+    const tipTxt = `<b>${y}</b><br>${yAll[y].S} Spiele · ${yAll[y].K} Konzerte${yAll[y].M ? ' · ' + yAll[y].M + ' Rennen' : ''}<br><small>Klick filtert Jahr</small>`;
     bindTip(r1, tipTxt); bindTip(r2, tipTxt); bindTip(r3, tipTxt);
   });
   el.append(svgEl);
@@ -1460,16 +1558,21 @@ $('#mo-eyebrow').textContent = `${MO.length} Rennen · ${moSeries.size} Serien �
 $('#mo-lede').textContent = `Von der Formel 1 in Hockenheim ${moFirst.date.slice(0, 4)} bis zur Formel 1 in Spielberg ${moLast.date.slice(0, 4)}. Am Hockenheimring warst du ${hockN}-mal, gleich um die Ecke von Mannheim.`;
 [[MO.length, 'Renntage'], [moSeries.size, 'Serien, von Formel 1 bis MotoGP'], [moTracks.size, 'Strecken'], [moCountries.size, 'Länder']]
   .forEach(([v, l]) => $('#mokpis').append(h('div', {class:'kpi ink'}, h('b', {text:v}), h('span', {text:l}))));
-const moT = $('#motbl');
-moT.append(h('thead', null, h('tr', null, h('th', {text:'Datum'}), h('th', {text:'Rennen'}), h('th', {text:'Strecke'}), h('th', {text:'Sieger'}), h('th', {text:'Mit'}), h('th', {class:'r', text:'Eintritt'}))));
-moT.append(h('tbody', null, MO.slice().sort((a, b) => a.date < b.date ? 1 : -1).map(m => h('tr', null,
-  h('td', {class:'r', style:'text-align:left', text:dfs(m.date)}),
-  h('td', {class:'name'}, m.name, h('small', {style:'display:block;color:var(--muted);font-size:12px;font-weight:400', text:m.series + (m.note ? ' · ' + m.note : '')})),
-  h('td', null, m.track, h('small', {style:'display:block;color:var(--muted);font-size:12px', text:`${m.city}, ${m.country}`})),
-  h('td', null, (() => { const rs = MR.filter(r => r.date === m.date); if (!rs.length) return m.winner ? h('div', {class:'mrl'}, h('div', {class:'mn', text:m.winner})) : h('span', {class:'chip open', text:'mehrere Klassen'});
-    return h('div', {class:'mrl'}, rs.slice().sort((a, b) => b.main - a.main).map(r => h('div', {class:r.main ? 'mn' : 'sp'}, r.main ? null : h('span', {class:'sr', text:r.name + ': '}), r.winner || h('span', {style:'color:var(--muted)', text:'Sieger nicht belegt'})))); })()),
-  h('td', {class:'teams', text:(m.with || []).length ? m.with.join(', ') : '–'}),
-  h('td', {class:'r nw', text:m.pr != null ? eur(m.pr) : '–'})))));
+function renderMoto(){
+  const moT = $('#motbl'); moT.textContent = '';
+  moT.append(h('thead', null, h('tr', null, h('th', {text:'Datum'}), h('th', {text:'Rennen'}), h('th', {text:'Strecke'}), h('th', {text:'Sieger'}), h('th', {text:'Mit'}), h('th', {class:'r', text:'Eintritt'}))));
+  const rows = MO.filter(m => inYr(m.date)).slice().sort((a, b) => a.date < b.date ? 1 : -1);
+  if (!rows.length) { moT.append(h('tbody', null, h('tr', null, h('td', {colspan:6, style:'color:var(--muted)', text:`Keine Rennen im Jahr ${activeYear}.`})))); return; }
+  moT.append(h('tbody', null, rows.map(m => h('tr', null,
+    h('td', {class:'r', style:'text-align:left', text:dfs(m.date)}),
+    h('td', {class:'name'}, m.name, h('small', {style:'display:block;color:var(--muted);font-size:12px;font-weight:400', text:m.series + (m.note ? ' · ' + m.note : '')})),
+    h('td', {'data-label':'Strecke'}, m.track, h('small', {style:'display:block;color:var(--muted);font-size:12px', text:`${m.city}, ${m.country}`})),
+    h('td', {'data-label':'Sieger'}, (() => { const rs = MR.filter(r => r.date === m.date); if (!rs.length) return m.winner ? h('div', {class:'mrl'}, h('div', {class:'mn', text:m.winner})) : h('span', {class:'chip open', text:'mehrere Klassen'});
+      return h('div', {class:'mrl'}, rs.slice().sort((a, b) => b.main - a.main).map(r => h('div', {class:r.main ? 'mn' : 'sp'}, r.main ? null : h('span', {class:'sr', text:r.name + ': '}), r.winner || h('span', {style:'color:var(--muted)', text:'Sieger nicht belegt'})))); })()),
+    h('td', {class:'teams', 'data-label':'Mit', text:(m.with || []).length ? m.with.join(', ') : '–'}),
+    h('td', {class:'r nw', 'data-label':'Eintritt', text:m.pr != null ? eur(m.pr) : '–'})))));
+}
+renderMoto();
 
 
 /* ---------- Motorsport drivers ---------- */
@@ -2034,9 +2137,11 @@ function lineupCol(g, side){
 }
 function renderGames(){
   const q = norm(gst.q.trim());
-  const list = G.filter(g => (!gst.s || g.s === gst.s) && (!gst.c || g.c === gst.c) && (!q || norm([g.h, g.a, g.ci, g.v, g.vk, g.c, ...g.w, ...g.L.H.xi, ...g.L.A.xi, ...g.L.H.sub.map(x => x[0]), ...g.L.A.sub.map(x => x[0]), ...g.L.H.b, ...g.L.A.b].join(' ')).includes(q)));
+  const list = G.filter(g => inYr(g.d) && (!gst.s || g.s === gst.s) && (!gst.c || g.c === gst.c) && (!q || norm([g.h, g.a, g.ci, g.v, g.vk, g.c, ...g.w, ...g.L.H.xi, ...g.L.A.xi, ...g.L.H.sub.map(x => x[0]), ...g.L.A.sub.map(x => x[0]), ...g.L.H.b, ...g.L.A.b].join(' ')).includes(q)));
+  $('#allgames-h').textContent = activeYear ? `Spiele ${activeYear}` : `Alle ${G.length} Spiele`;
   $('#gcount').textContent = `${list.length} Spiele`;
   const box = $('#games'); box.textContent = '';
+  if (!list.length) { box.append(h('p', {class:'note', text:activeYear ? `Keine Spiele im Jahr ${activeYear} (mit aktuellem Filter).` : 'Keine Spiele gefunden.'})); return; }
   list.forEach(g => {
     const open = gst.open.has(g.id);
     const btn = h('button', {type:'button', 'aria-expanded': open ? 'true' : 'false'},
@@ -2056,6 +2161,190 @@ $('#gq').addEventListener('input', e => { gst.q = e.target.value; renderGames();
 gs.addEventListener('change', e => { gst.s = e.target.value; renderGames(); });
 gc.addEventListener('change', e => { gst.c = e.target.value; renderGames(); });
 renderGames();
+
+/* ---------- Passport Year Bar & 9:16 PNG Story-Card Export ---------- */
+function setActiveYear(y){
+  activeYear = y ? String(y) : null;
+  document.querySelectorAll('#year-bar .ypill').forEach(b => {
+    const by = b.dataset.year || null;
+    b.setAttribute('aria-pressed', by === activeYear ? 'true' : 'false');
+  });
+  const navR = $('#nav-yr-reset');
+  if (navR) {
+    if (activeYear) { navR.textContent = `${activeYear} ✕`; navR.classList.add('on'); }
+    else navR.classList.remove('on');
+  }
+  const expB = $('#btn-export-png');
+  if (expB) expB.textContent = activeYear ? `↓ Card: ${activeYear}` : '↓ Card: All-Time';
+  renderHero();
+  renderPlayers();
+  renderComp();
+  renderConcerts();
+  renderMoto();
+  renderGames();
+  stackYears();
+}
+{
+  const yrsSet = new Set([
+    ...G.map(g => g.d.slice(0, 4)),
+    ...CONCD.map(c => c.date.slice(0, 4)),
+    ...MO.map(m => m.date.slice(0, 4))
+  ]);
+  const yrsDesc = [...yrsSet].sort((a, b) => b.localeCompare(a));
+  const ybar = $('#year-bar');
+  if (ybar) {
+    const mk = (lab, yr) => {
+      const b = h('button', {type:'button', class:'ypill', 'aria-pressed': yr === null ? 'true' : 'false', text:lab});
+      if (yr) b.dataset.year = yr;
+      b.addEventListener('click', () => setActiveYear(yr === null ? null : (activeYear === yr ? null : yr)));
+      return b;
+    };
+    ybar.append(h('span', {class:'ybar-lbl', text:'Passport'}), mk('All-Time', null), ...yrsDesc.map(y => mk(y, y)));
+  }
+  const navR = $('#nav-yr-reset');
+  if (navR) navR.addEventListener('click', () => setActiveYear(null));
+}
+
+function exportEventsPNG(){
+  const W = 1080, H = 1920;
+  const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+  const ctx = cv.getContext('2d');
+  const yr = activeYear;
+  const GY = G.filter(g => inYr(g.d));
+  const CO0 = CONCD.filter(c => inYr(c.date));
+  const MO0 = MO.filter(m => inYr(m.date));
+  const gGoals = GY.reduce((a, g) => a + g.hg + g.ag, 0);
+  const gAvg = GY.length ? nf2.format(gGoals / GY.length) : '–';
+  const poolP = getPlayersPool();
+  const gPlayed = poolP.filter(p => p.a > 0).length;
+  const venuesAll = new Set([...GY.map(g => g.vk + '|' + g.ci), ...CO0.map(c => c.venue + '|' + c.city), ...MO0.map(m => m.track)]).size;
+  const places = new Set([...GY.map(g => g.ci), ...CO0.map(c => c.city), ...MO0.map(m => m.city)]).size;
+  const lands = new Set([...GY.map(g => g.co), ...CO0.map(c => c.country), ...MO0.map(m => m.country)]).size;
+
+  // Dark scoreboard gradient
+  const bg = ctx.createLinearGradient(0, 0, W, H);
+  bg.addColorStop(0, '#070C0A'); bg.addColorStop(0.55, '#0F1713'); bg.addColorStop(1, '#09120E');
+  ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+  ctx.strokeStyle = '#24332B'; ctx.lineWidth = 3; ctx.strokeRect(36, 36, W - 72, H - 72);
+
+  // Kicker & Giant Title
+  ctx.fillStyle = '#F3AE3F'; ctx.font = '600 24px "IBM Plex Mono", monospace';
+  ctx.fillText('NGUYEN TUAN HUY DO · EVENTS PASSPORT', 76, 118);
+  ctx.fillStyle = '#F3F0E6'; ctx.font = '800 104px "Big Shoulders Display", "Arial Narrow", sans-serif';
+  ctx.fillText(yr ? `EVENT-RÜCKBLICK ${yr}` : 'ALL-TIME 2013–2026', 76, 224);
+
+  // 3-Color Hero Headline
+  ctx.font = '800 76px "Big Shoulders Display", "Arial Narrow", sans-serif';
+  ctx.fillStyle = '#5DBD86'; ctx.fillText(`${GY.length} SPIELE.`, 76, 330);
+  ctx.fillStyle = '#F3AE3F'; ctx.fillText(`${CO0.length} KONZERTE.`, 400, 330);
+  ctx.fillStyle = '#8DAEE6'; ctx.fillText(`${MO0.length} RENNEN.`, 76, 412);
+  ctx.fillStyle = '#AEB9B1'; ctx.font = '500 23px "IBM Plex Mono", monospace';
+  ctx.fillText(`${GY.length + CO0.length + MO0.length} LIVE-EVENTS AN ${places} ORTEN IN ${lands} LÄNDERN`, 76, 460);
+
+  // Visual Chart Box (y: 500..940): Events per year (All-Time) OR Event Mix + Top Clubs (Single Year)
+  const bx = 64, by = 500, bw = W - 128, bh = 430;
+  ctx.fillStyle = '#0B130F'; ctx.fillRect(bx, by, bw, bh);
+  ctx.strokeStyle = '#24332B'; ctx.lineWidth = 2; ctx.strokeRect(bx, by, bw, bh);
+
+  const ys = Object.keys(yAll).sort();
+  ctx.fillStyle = '#F3AE3F'; ctx.font = '600 20px "IBM Plex Mono", monospace';
+  ctx.fillText(yr ? `EVENTS PRO JAHR (FOKUS ${yr})` : 'EVENTS PRO JAHR (SPIELE · KONZERTE · RENNEN)', bx + 28, by + 44);
+  const maxY = Math.max(1, ...ys.map(y => yAll[y].S + yAll[y].K + yAll[y].M));
+  const chartL = bx + 36, chartR = bx + bw - 36, chartT = by + 94, chartB = by + bh - 62;
+  const colW = (chartR - chartL) / ys.length, gap = Math.min(24, colW * 0.25);
+  ctx.strokeStyle = '#24332B'; ctx.lineWidth = 1.5;
+  ctx.beginPath(); ctx.moveTo(chartL, chartB); ctx.lineTo(chartR, chartB); ctx.stroke();
+  ys.forEach((y, i) => {
+    const x = chartL + i * colW + gap / 2, w = colW - gap, sc = (chartB - chartT) / maxY;
+    const hS = yAll[y].S * sc, hK = yAll[y].K * sc, hM = yAll[y].M * sc;
+    ctx.save();
+    if (yr && yr !== y) ctx.globalAlpha = 0.28;
+    ctx.fillStyle = '#5DBD86'; ctx.fillRect(x, chartB - hS, w, hS);
+    ctx.fillStyle = '#F3AE3F'; ctx.fillRect(x, chartB - hS - hK, w, hK);
+    ctx.fillStyle = '#8DAEE6'; ctx.fillRect(x, chartB - hS - hK - hM, w, hM);
+    ctx.fillStyle = '#F3F0E6'; ctx.font = '600 22px "IBM Plex Mono", monospace'; ctx.textAlign = 'center';
+    ctx.fillText(String(yAll[y].S + yAll[y].K + yAll[y].M), x + w / 2, chartB - hS - hK - hM - 10);
+    ctx.fillStyle = (yr === y) ? '#F3AE3F' : '#AEB9B1'; ctx.font = '600 20px "IBM Plex Mono", monospace';
+    ctx.fillText(y, x + w / 2, chartB + 32);
+    ctx.restore();
+  });
+  ctx.textAlign = 'left';
+
+  // 6 KPI Tiles (y: 964..1234)
+  const tiles = [
+    [nf.format(gGoals), 'TORE LIVE'],
+    [gAvg, 'Ø TORE / SPIEL'],
+    [nf.format(gPlayed), 'SPIELER GESEHEN'],
+    [nf.format(venuesAll), 'STADIEN & HALLEN'],
+    [nf.format(places), 'ORTE'],
+    [nf.format(lands), 'LÄNDER']
+  ];
+  const tw = (W - 128 - 24) / 3, th = 122;
+  tiles.forEach(([val, lab], idx) => {
+    const cx = 64 + (idx % 3) * (tw + 12), cy = 964 + Math.floor(idx / 3) * (th + 12);
+    ctx.fillStyle = '#131D18'; ctx.fillRect(cx, cy, tw, th);
+    ctx.strokeStyle = '#24332B'; ctx.lineWidth = 1.5; ctx.strokeRect(cx, cy, tw, th);
+    ctx.fillStyle = '#F3AE3F'; ctx.font = '800 56px "Big Shoulders Display", "Arial Narrow", sans-serif';
+    ctx.fillText(val, cx + 22, cy + 66);
+    ctx.fillStyle = '#AEB9B1'; ctx.font = '500 18px "IBM Plex Mono", monospace';
+    ctx.fillText(lab, cx + 22, cy + 100);
+  });
+
+  // Top 4 Teams Bar Breakdown (y: 1266..1510)
+  const tCnt = new Map();
+  for (const g of GY) { tCnt.set(g.h, (tCnt.get(g.h) || 0) + 1); tCnt.set(g.a, (tCnt.get(g.a) || 0) + 1); }
+  const topTeams = [...tCnt].sort((a, b) => b[1] - a[1]).slice(0, 4);
+  ctx.fillStyle = '#F3AE3F'; ctx.font = '600 20px "IBM Plex Mono", monospace';
+  ctx.fillText(topTeams.length ? 'MEISTGESEHENE TEAMS' : 'HIGHLIGHTS', 76, 1280);
+  const maxT = Math.max(1, ...topTeams.map(x => x[1]));
+  topTeams.forEach(([t, n], i) => {
+    const y0 = 1322 + i * 50;
+    ctx.fillStyle = '#F3F0E6'; ctx.font = '600 24px "IBM Plex Sans", sans-serif';
+    ctx.fillText(sn(t), 76, y0 + 20);
+    const barX = 330, barW = 500;
+    ctx.fillStyle = '#18241E'; ctx.fillRect(barX, y0 + 4, barW, 18);
+    ctx.fillStyle = i === 0 ? '#5DBD86' : '#3E8C5F';
+    ctx.fillRect(barX, y0 + 4, Math.max(14, (n / maxT) * barW), 18);
+    ctx.fillStyle = '#AEB9B1'; ctx.font = '600 22px "IBM Plex Mono", monospace'; ctx.textAlign = 'right';
+    ctx.fillText(`${n} Sp.`, W - 76, y0 + 20); ctx.textAlign = 'left';
+  });
+
+  // 4 Highlight Boxes (2x2, y: 1554..1796)
+  const topPl = poolP.filter(p => p.a > 0).sort((a, b) => b.a - a.a || b.m - a.m)[0];
+  const topSc = poolP.filter(p => p.g > 0).sort((a, b) => b.g - a.g || a.a - b.a)[0];
+  const topCo = getCompPool().sort((a, b) => b.tot - a.tot)[0];
+  const topGm = GY.slice().sort((a, b) => (b.hg + b.ag) - (a.hg + a.ag))[0];
+  const hl = [
+    ['MEISTGESEHENER SPIELER', topPl ? `${topPl.n} (${topPl.a} Sp.)` : '—'],
+    ['TOP-TORSCHÜTZE LIVE', topSc ? `${topSc.n} (${topSc.g} Tore)` : '—'],
+    ['HÄUFIGSTER BEGLEITER', topCo ? `${topCo.n} (${topCo.tot} Events)` : '—'],
+    ['TORREICHSTES SPIEL', topGm ? matchTxt(topGm) : (CO0[0] ? CO0[0].artist : '—')]
+  ];
+  const hw = (W - 128 - 16) / 2, hh = 112;
+  hl.forEach(([lab, val], i) => {
+    const cx = 64 + (i % 2) * (hw + 16), cy = 1554 + Math.floor(i / 2) * (hh + 14);
+    ctx.fillStyle = '#131D18'; ctx.fillRect(cx, cy, hw, hh);
+    ctx.strokeStyle = '#24332B'; ctx.strokeRect(cx, cy, hw, hh);
+    ctx.fillStyle = '#AEB9B1'; ctx.font = '500 17px "IBM Plex Mono", monospace';
+    ctx.fillText(lab, cx + 22, cy + 38);
+    ctx.fillStyle = '#F3F0E6'; ctx.font = '700 28px "IBM Plex Sans", sans-serif';
+    ctx.fillText(val.length > 26 ? val.slice(0, 25) + '…' : val, cx + 22, cy + 82);
+  });
+
+  // Brand Footer
+  ctx.fillStyle = '#6E7D73'; ctx.font = '500 20px "IBM Plex Mono", monospace';
+  ctx.fillText('huydovisuals.github.io/events', 76, 1852);
+  ctx.textAlign = 'right';
+  ctx.fillText('STAND DEZ 2026', W - 76, 1852);
+  ctx.textAlign = 'left';
+
+  const a = document.createElement('a');
+  a.download = `Events_Passport_${yr || 'All-Time'}.png`;
+  a.href = cv.toDataURL('image/png');
+  a.click();
+}
+const btnExp = $('#btn-export-png');
+if (btnExp) btnExp.addEventListener('click', exportEventsPNG);
 
 /* ---------- Resize ---------- */
 let rt;
